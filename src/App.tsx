@@ -2,8 +2,10 @@
 // import Footer from "./component/Footer";
 import "./App.css";
 // import PlayerCard from "./Utils/Playercard";
-// import Counter from "./component/Counter";
 import Todo from "./component/Todo";
+import Random from "./component/Random";
+import Counter from "./component/Counter";
+
 // import ProfileCard from "./Utils/profilecard";
 
 // type status = "pending" | "approved" | "rejected";
@@ -14,6 +16,8 @@ import Todo from "./component/Todo";
 // setstatus("approved");
 
 function App() {
+
+  
   // const name = "Clinton";
 
   // type peopleprops = {
@@ -95,6 +99,8 @@ function App() {
 
   return (
     <div className="site-shell">
+      <Random />
+       <Counter />
       {/* {
          people.map((person)=>(
           <ProfileCard key={person.id}
@@ -124,7 +130,7 @@ function App() {
             />
           ))}
         </div>
-        <Counter />
+       
       </div> */}
          <Todo />
       {/* <Navbar /> */}

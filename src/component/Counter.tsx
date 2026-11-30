@@ -4,15 +4,19 @@
 // useEffect
 
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 const counter = () => {
     const [count, setCount] = useState<number>(0)
-
+     
+    useEffect(() => {
+     console.log('Counter clicked');
+    }, [count])
 
     const increment = () => {
   setCount(count + 1)
 }
+
 
   return (
     <div>
