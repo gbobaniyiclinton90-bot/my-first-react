@@ -1,20 +1,20 @@
-import Navbar from "./component/Navbar";
-import Footer from "./component/Footer";
+// import Navbar from "./component/Navbar";
+// import Footer from "./component/Footer";
 import "./App.css";
-import PlayerCard from "./Utils/Playercard";
-import Counter from "./component/Counter";
+// import PlayerCard from "./Utils/Playercard";
+// import Counter from "./component/Counter";
 import Todo from "./component/Todo";
 // import ProfileCard from "./Utils/profilecard";
 
-type status = "pending" | "approved" | "rejected";
+// type status = "pending" | "approved" | "rejected";
 
-function setstatus(status: status) {
-  console.log(`status set to: ${status}`);
-}
-setstatus("approved");
+// function setstatus(status: status) {
+//   console.log(`status set to: ${status}`);
+// }
+// setstatus("approved");
 
 function App() {
-  const name = "Clinton";
+  // const name = "Clinton";
 
   // type peopleprops = {
   //   id: number,
@@ -50,48 +50,48 @@ function App() {
   //   },
   // ]
 
-  type Playerinfo = {
-    jersey: number;
-    name: string;
-    imgurl: string;
-    position: string;
-    country: string;
-  };
+  // type Playerinfo = {
+  //   jersey: number;
+  //   name: string;
+  //   imgurl: string;
+  //   position: string;
+  //   country: string;
+  // };
 
-  const player: Playerinfo[] = [
-    {
-      jersey: 7,
-      name: "christiano ronaldo",
-      position: "forward",
-      imgurl:
-        "https://i.pinimg.com/1200x/18/60/67/186067c3c81040a68a049b9344b9f995.jpg",
-      country: "Portugal",
-    },
-    {
-      jersey: 10,
-      name: "messi",
-      position: "L wing forward",
-      imgurl:
-        "https://www.vedantu.com/seo/content-images/a2de1c30-d35c-40f2-8bbf-1c8905273394_compressed_2.jpg",
-      country: "Argentina",
-    },
-    {
-      jersey: 10,
-      name: "neymar",
-      position: "right wing forward",
-      imgurl:
-        "https://images.ctfassets.net/3mv54pzvptwz/5eTv6hTyA1pqkFClYRn0qt/be626a573cbf1ee7e421b73f87ed6851/20221205_foto_GETTY_neymar_jr_jogo_brasil_x_coreia_copa_do_mundo__209_.jpg",
-      country: "Brazil",
-    },
-    {
-      jersey: 10,
-      name: "mbappe",
-      position: " Central forward",
-      imgurl:
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEXXWPubcuGC1P-qB49klHKYWS0tlW_MgP73O35FBWO-qhYzBbITkf9FCk&s=10",
-      country: "France",
-    },
-  ];
+  // const player: Playerinfo[] = [
+  //   {
+  //     jersey: 7,
+  //     name: "christiano ronaldo",
+  //     position: "forward",
+  //     imgurl:
+  //       "https://i.pinimg.com/1200x/18/60/67/186067c3c81040a68a049b9344b9f995.jpg",
+  //     country: "Portugal",
+  //   },
+  //   {
+  //     jersey: 10,
+  //     name: "messi",
+  //     position: "L wing forward",
+  //     imgurl:
+  //       "https://www.vedantu.com/seo/content-images/a2de1c30-d35c-40f2-8bbf-1c8905273394_compressed_2.jpg",
+  //     country: "Argentina",
+  //   },
+  //   {
+  //     jersey: 10,
+  //     name: "neymar",
+  //     position: "right wing forward",
+  //     imgurl:
+  //       "https://images.ctfassets.net/3mv54pzvptwz/5eTv6hTyA1pqkFClYRn0qt/be626a573cbf1ee7e421b73f87ed6851/20221205_foto_GETTY_neymar_jr_jogo_brasil_x_coreia_copa_do_mundo__209_.jpg",
+  //     country: "Brazil",
+  //   },
+  //   {
+  //     jersey: 10,
+  //     name: "mbappe",
+  //     position: " Central forward",
+  //     imgurl:
+  //       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEXXWPubcuGC1P-qB49klHKYWS0tlW_MgP73O35FBWO-qhYzBbITkf9FCk&s=10",
+  //     country: "France",
+  //   },
+  // ];
 
   return (
     <div className="site-shell">
@@ -106,7 +106,7 @@ function App() {
           />
          ))
       } */}
-
+{/* 
       <div className="min-h-screen bg-gray-100 p-8">
         <h1 className="text-3xl font-bold text-center mb-8">
           Football Players
@@ -125,10 +125,9 @@ function App() {
           ))}
         </div>
         <Counter />
-        <Todo />
-      </div>
-
-      <Navbar />
+      </div> */}
+         <Todo />
+      {/* <Navbar /> */}
 
       {/* <div>
         <ProfileCard 
@@ -138,7 +137,7 @@ function App() {
          location="New York, USA" /> 
          <Button text= "follow me"/>
           </div> */}
-
+{/* 
       <main>
         <section className="hero" id="home">
           <div className="hero-copy">
@@ -307,7 +306,7 @@ function App() {
         </section>
       </main>
 
-      <Footer />
+      <Footer /> */}
     </div>
   );
 }

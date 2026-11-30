@@ -1,37 +1,81 @@
-import { useEffect, useState } from "react";
+import { useState, type FormEvent } from "react";
 
 type TodoProps = {
   id: number;
   text: string;
 };
 
-const Todo = () => {
-  const [inputValue, setInputvalue] = useState("");
+type TodoStorage = {
+  todos: TodoProps[];
+  error: string | null;
+};
 
-  const [todos, setTodos] = useState<TodoProps[]>(() => {
-    const savedTodos = localStorage.getItem("todos");
-    return savedTodos ? (JSON.parse(savedTodos) as TodoProps[]) : [];
-  });
+const isTodo = (value: unknown): value is TodoProps => {
+  if (typeof value !== "object" || value === null) return false;
+  return (
+    "id" in value &&
+    typeof value.id === "number" &&
+    "text" in value &&
+    typeof value.text === "string"
+  );
+};
 
-  useEffect(() => {
-    localStorage.setItem("todos", JSON.stringify(todos));
-  }, [todos]);
+const loadTodos = (): TodoStorage => {
+  try {
+    const savedTodos = window.localStorage.getItem("todos");
+    if (!savedTodos) return { todos: [], error: null };
 
-  const addTodo = () => {
-    if (inputValue.trim() !== "") {
-      const newTodo = {
-        id: Date.now(),
-        text: inputValue,
+    const parsed: unknown = JSON.parse(savedTodos);
+    if (!Array.isArray(parsed) || !parsed.every(isTodo)) {
+      return {
+        todos: [],
+        error: "Saved tasks are invalid. Add a task to replace the saved list.",
       };
+    }
 
-      setTodos([...todos, newTodo]);
-      setInputvalue("");
+    return { todos: parsed, error: null };
+  } catch {
+    return {
+      todos: [],
+      error: "Saved tasks could not be loaded. Add a task to start a new list.",
+    };
+  }
+};
+
+const Todo = () => {
+  const [initialStorage] = useState(loadTodos);
+  const [inputValue, setInputValue] = useState("");
+  const [todos, setTodos] = useState<TodoProps[]>(initialStorage.todos);
+  const [storageError, setStorageError] = useState(initialStorage.error);
+
+  const updateTodos = (updatedTodos: TodoProps[]) => {
+    setTodos(updatedTodos);
+    try {
+      window.localStorage.setItem("todos", JSON.stringify(updatedTodos));
+      setStorageError(null);
+    } catch {
+      setStorageError("Tasks could not be saved. Browser storage may be unavailable.");
     }
   };
 
+  const addTodo = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const text = inputValue.trim();
+    if (!text) return;
+
+    let id = Date.now();
+    while (todos.some((todo) => todo.id === id)) id += 1;
+
+    const newTodo = {
+      id,
+      text,
+    };
+    updateTodos([...todos, newTodo]);
+    setInputValue("");
+  };
+
   const deleteTodo = (id: number) => {
-    const updatedTodos = todos.filter((todo) => todo.id !== id);
-    setTodos(updatedTodos);
+    updateTodos(todos.filter((todo) => todo.id !== id));
   };
 
   return (
@@ -59,18 +103,26 @@ const Todo = () => {
         </span>
       </header>
 
-      <div className="mb-7 flex flex-col gap-3 sm:flex-row">
+      {storageError && (
+        <p role="alert" className="mb-4 text-sm text-rose-600">
+          {storageError}
+        </p>
+      )}
+
+      <form
+        onSubmit={addTodo}
+        className="mb-7 flex flex-col gap-3 sm:flex-row"
+      >
         <input
           type="text"
           aria-label="New task"
           placeholder="What needs to get done?"
           value={inputValue}
-          onChange={(e) => setInputvalue(e.target.value)}
+          onChange={(e) => setInputValue(e.target.value)}
           className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:ring-4 focus:ring-emerald-600/10"
         />
         <button
-          type="button"
-          onClick={addTodo}
+          type="submit"
           className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-700/25"
         >
           <svg
@@ -88,7 +140,7 @@ const Todo = () => {
           </svg>
           Add task
         </button>
-      </div>
+      </form>
 
       {todos.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-5 py-10 text-center">
