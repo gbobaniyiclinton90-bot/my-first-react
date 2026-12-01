@@ -35,7 +35,8 @@ const Random = () => {
   return (
     <div>
       <h1>User gallery</h1>
-      <p></p>
+      {loading && <p>Loading please wait</p>}
+      
     </div>
   )
 }
