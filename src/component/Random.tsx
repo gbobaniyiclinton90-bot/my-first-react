@@ -1,74 +1,50 @@
-import type { ifError } from 'assert';
-import  { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react';
 
-// const Random =() => {
-
-//     useEffect(() => {
-//      console.log('Random component mounted');
-
-//      return ()=>{
-//         console.log('i am ready to use')
-//      }
-//     }, [])
-
-
-//     return (
-//         <div>
-//             <h1>Random</h1>
-//             lets see if this works
-//         </div>
-//     )
-// }
-
-type user = {
-    id: number;
-    name: string;
-    email: string;
-}
-
+type User = {
+  id: number;
+  name: string;
+  email: string;
+};
 
 const Random = () => {
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [user, setUser] = useState<User[]>([]);
 
-   const [loading,setlaoding] = useState(true)
-   const [error,seterror] = useState('')
-   const [user,setuser] = useState<user[]>([])
-
-
-   useEffect(()=>{
-
-    const disaplayUser = async () =>{
-        try {
-          const response = await fetch("https://jsonplaceholder.typeicode.com/users")
-
-         if(!Response.ok){
-                throw new Error('failed to get users')
-
-            }
-
-            const data = await response.json()
-            setuser(data)
-            
-        } catch (errow) {
-            seterror(
-                errror.message)
-
-            )
-
+  useEffect(() => {
+    const displayUser = async () => {
+      setLoading(true);
+      setError('');
+      try {
+      
+        const response = await fetch("https://jsonplaceholder.typicode.com/users");
+        if (!response.ok) {
+          throw new Error('Failed to get users');
         }
+        const data = await response.json();
+        setUser(data);
+      } catch (err) { 
+        setError('Error detected');
+      } finally {
+        setLoading(false);
+      }
+    };
 
-    }
-   }[],)
-
+    displayUser();
+  }, []);
 
   return (
     <div>
       <h1>User gallery</h1>
-      {loading && <p>Loading please wait</p>}
-
+      {loading && <p>Loading please wait...</p>}
+      {error && <p>{error}</p>}
+      <ul>
+        {user.map((u) => (
+          <li key={u.id}> {u.id} {u.name} ({u.email})</li>
+        ))}
+      </ul>
     </div>
-  )
-}
+  );
+};
 
-export default Random
-
-
+export default Random;
