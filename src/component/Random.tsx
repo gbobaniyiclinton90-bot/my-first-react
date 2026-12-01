@@ -1,3 +1,4 @@
+import type { ifError } from 'assert';
 import  { useState, useEffect } from 'react'
 
 // const Random =() => {
@@ -32,11 +33,33 @@ const Random = () => {
    const [error,seterror] = useState('')
    const [user,setuser] = useState<user[]>([])
 
+
+   useEffect(()=>{
+    const disaplayUser = async () =>{
+        try {
+          const response = await fetch("https://jsonplaceholder.typeicode.com/users")
+
+         if(!Response.ok){
+                throw new Error('failed to get users')
+
+            }
+
+            const data = await response.json()
+            
+            
+        } catch (error) {
+
+        }
+
+    }
+   }[],)
+
+
   return (
     <div>
       <h1>User gallery</h1>
       {loading && <p>Loading please wait</p>}
-      
+
     </div>
   )
 }
