@@ -28,13 +28,14 @@ type user = {
 
 const Random = () => {
 
-   const [loading,setlaoding] = useState('')
-
-   return()
+   const [loading,setlaoding] = useState(true)
+   const [error,seterror] = useState('')
+   const [user,setuser] = useState<user[]>([])
 
   return (
     <div>
-      
+      <h1>User gallery</h1>
+      <p></p>
     </div>
   )
 }
