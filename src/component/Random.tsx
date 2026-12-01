@@ -35,6 +35,7 @@ const Random = () => {
 
 
    useEffect(()=>{
+
     const disaplayUser = async () =>{
         try {
           const response = await fetch("https://jsonplaceholder.typeicode.com/users")
@@ -45,9 +46,13 @@ const Random = () => {
             }
 
             const data = await response.json()
+            setuser(data)
             
-            
-        } catch (error) {
+        } catch (errow) {
+            seterror(
+                errror.message)
+
+            )
 
         }
 
