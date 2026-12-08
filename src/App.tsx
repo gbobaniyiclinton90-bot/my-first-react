@@ -1,10 +1,15 @@
-// import Navbar from "./component/Navbar";
+import Navbar from "./component/Navbar";
 // import Footer from "./component/Footer";
 import "./App.css";
+import { Route, Routes } from "react-router-dom";
+import Home from "./Pages/Home";
+import Whatwedo from "./Pages/Whatwedo";
+import About from "./Pages/About";
+import Errore from "./Pages/Errore";
 // import PlayerCard from "./Utils/Playercard";
-import Todo from "./component/Todo";
-import Random from "./component/Random";
-import Counter from "./component/Counter";
+// import Todo from "./component/Todo";
+// import Random from "./component/Random";
+// import Counter from "./component/Counter";
 
 // import ProfileCard from "./Utils/profilecard";
 
@@ -17,7 +22,7 @@ import Counter from "./component/Counter";
 
 function App() {
 
-  
+
   // const name = "Clinton";
 
   // type peopleprops = {
@@ -99,8 +104,17 @@ function App() {
 
   return (
     <div className="site-shell">
-      <Random />
-       <Counter />
+
+            <Navbar />
+        <Routes>
+    <Route path="/home" element = {<Home />} />
+     <Route path="/What we do" element= {<Whatwedo />} />
+      <Route path="/About" element= {<About />} />
+       <Route path="/*" element= {<Errore />} />
+       {/* <Route path="/Contact" element= {<Contact />} /> */}
+  </Routes>
+      {/* <Random />
+       <Counter /> */}
       {/* {
          people.map((person)=>(
           <ProfileCard key={person.id}
@@ -132,8 +146,8 @@ function App() {
         </div>
        
       </div> */}
-         <Todo />
-      {/* <Navbar /> */}
+         {/* <Todo /> */}
+
 
       {/* <div>
         <ProfileCard 

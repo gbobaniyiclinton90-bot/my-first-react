@@ -1,4 +1,5 @@
 
+import { Link } from 'react-router-dom';
 import Button from '../Utils/Button';
 import './Navbar.css';
 
@@ -11,19 +12,21 @@ function Navbar() {
             </a>
 
             <nav aria-label="Main navigation">
-                <ul className="nav-links">
+                <Link to="/home">Home</Link>
+                <Link to="/What we do">What we do</Link>
+                <Link to="/About">About</Link>
+                <Link to="/Contact">Contact</Link>
+
+                {/* <ul className="nav-links">
                     <li><a href="#home">Home</a></li>
                     <li><a href="#programs">What we do</a></li>
                     <li><a href="#about">About</a></li>
                     <li><a href="#contact">Contact</a></li>
-                </ul>
+                </ul> */}
             </nav>
 
             <a className="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
-            {/* <Button ht= '40px' wt = '150px' bg = {"#007bff"} color = {"white"} text = {"Get in Touch"}/>
-            <Button ht='40px' wt = '150px' bg = {"#007bff"} color = {"white"} text = 'your problem'/>
-            <Button  isBorder text = 'Blue'/> */}
-
+            <Button ht= '40px' wt = '150px' bg = {"#007bff"} color = {"white"} text = {"Get in Touch"}/>
             
         </header>
     );
