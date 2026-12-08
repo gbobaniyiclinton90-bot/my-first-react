@@ -3,6 +3,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 32px;
+    height: 10vh;
     width: 100%;
     padding: 22px 7.2%;
     background: #f7f8f6;

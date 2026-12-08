@@ -16,13 +16,6 @@ function Navbar() {
                 <Link to="/What we do">What we do</Link>
                 <Link to="/About">About</Link>
                 <Link to="/Contact">Contact</Link>
-
-                {/* <ul className="nav-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#programs">What we do</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul> */}
             </nav>
 
             <a className="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
