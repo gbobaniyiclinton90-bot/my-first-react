@@ -8,9 +8,9 @@ const Layout = () => {
     <div className="flex flex-col h-[200] w-full bg-sky-200">
       <Navbar/>
       <main className=" h-[80vh] w-full bg-amber-300">
-        <Outlet />
+        <Outlet/>
       </main>
-      <Footer  />
+      <Footer/>
     </div>
   )
 }
